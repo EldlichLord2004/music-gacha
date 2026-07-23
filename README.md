@@ -1,16 +1,45 @@
-# React + Vite
+# Music Gacha
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Music Gacha là một ứng dụng web React + Vite cho phép người dùng chơi gacha và chọn nhạc tự động từ Google Sheets.
 
-Currently, two official plugins are available:
+## Thành viên
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Nguyễn Minh Trí - TriNM87
+- Đỗ Vũ Minh Quân - QuanDVM4
+- Nguyễn Lê Tiến Phát - PhatNLT
 
-## React Compiler
+## Tính năng chính
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Quay gacha chọn bài hát ngẫu nhiên từ danh sách nhạc
+- Hiển thị thông tin bài hát: tiêu đề, phiên bản tiếng Nhật, ca sĩ, nhạc sĩ, arranger, lyricist
+- Tự động tải dữ liệu mới nhất từ Google Sheets mỗi lần mở ứng dụng
+- Lưu lại lịch sử bài hát đã chọn gần nhất
+- Phát nhạc hoặc hiển thị thumbnail từ YouTube/Niconico nếu có
+- Giao diện tối, thân thiện với người dùng và hoạt ảnh mượt mà
 
-## Expanding the ESLint configuration
+## Chạy ứng dụng
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Cài đặt phụ thuộc:
+
+```bash
+npm install
+```
+
+2. Chạy dev server:
+
+```bash
+npm run dev
+```
+
+3. Mở trình duyệt và truy cập URL được hiển thị trong terminal (thường là `http://localhost:5173`).
+
+## Build sản phẩm
+
+```bash
+npm run build
+```
+
+## Ghi chú
+
+- Dữ liệu bài hát được lấy từ Google Sheets và được chuyển đổi sang định dạng CSV.
+- Nếu muốn thay đổi `base` hoặc cấu hình deploy, chỉnh `vite.config.js`.
