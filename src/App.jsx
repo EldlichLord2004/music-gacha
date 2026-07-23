@@ -48,7 +48,7 @@ function App() {
                 ) : (
                   <div className="h-full flex items-center justify-center">
                     <p className="text-zinc-600 text-xs italic tracking-wide">
-                      Bài hát này hiện chưa có thông tin bổ sung...
+                      There is no further information about this song...
                     </p>
                   </div>
                 )}

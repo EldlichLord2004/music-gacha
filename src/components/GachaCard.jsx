@@ -4,7 +4,7 @@ import { Mic2, User, PenTool, Quote } from 'lucide-react';
 const GachaCard = ({ song, isRolling }) => {
   if (!song) return (
     <div className="h-80 flex items-center justify-center border-2 border-dashed border-zinc-700 rounded-3xl text-zinc-500 italic font-sans">
-      Sẵn sàng quay thưởng...
+      Ready to roll...
     </div>
   );
 
