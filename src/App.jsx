@@ -4,11 +4,12 @@ import { useGacha } from './hooks/useGacha';
 import GachaCard from './components/GachaCard';
 import MusicPlayer from './components/MusicPlayer';
 import RollButton from './components/RollButton';
+import RecentHistory from './components/RecentHistory';
 import { Music, BookOpen } from 'lucide-react';
 
 function App() {
   const [allSongs, setAllSongs] = useState([]);
-  const { isRolling, displaySong, result, roll } = useGacha(allSongs);
+  const { isRolling, displaySong, result, roll, history, selectHistory } = useGacha(allSongs);
 
   useEffect(() => {
     fetchSongs().then(setAllSongs);
@@ -57,6 +58,9 @@ function App() {
 
         {/* 3. Nút Quay */}
         <RollButton onClick={roll} isRolling={isRolling} disabled={allSongs.length === 0} />
+
+        {/* 4. Recent history */}
+        <RecentHistory history={history} onSelect={selectHistory} />
 
         {/* Trình phát nhạc */}
         {!isRolling && result && (
