@@ -57,12 +57,16 @@ function App() {
 
         {/* 3. Nút Quay */}
         <RollButton onClick={roll} isRolling={isRolling} disabled={allSongs.length === 0} />
-      </div>
 
-      {/* Trình phát nhạc ẩn */}
-      {!isRolling && result && (
-        <MusicPlayer videoId={result.videoId} thumbnail={result.thumbnail} />
-      )}
+        {/* Trình phát nhạc */}
+        {!isRolling && result && (
+          <MusicPlayer
+            videoId={result.videoId}
+            thumbnail={result.thumbnail}
+            videoPlatform={result.videoPlatform}
+          />
+        )}
+      </div>
 
       {/* Loading Screen */}
       {allSongs.length === 0 && (

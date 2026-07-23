@@ -19,8 +19,8 @@ export const fetchSongs = async () => {
       // Mapping chính xác theo thứ tự cột bạn đã cung cấp:
       // 0: STT, 1: Jap, 2: Eng, 3: Voice, 4: Arranger, 5: Composer, 6: Lyricist, 7: Meaning, 8: YT Link
       
-      const ytLink = columns[8] || '';
-      const vId = getYoutubeId(ytLink.trim());
+      const rawLink = (columns[8] || '').trim();
+      const video = getVideoSourceInfo(rawLink);
 
       return {
         nameJap: columns[1] || '',
@@ -30,8 +30,9 @@ export const fetchSongs = async () => {
         composer: columns[5] || '',
         lyricist: columns[6] || '',
         meaning: columns[7] || '', // Meaning giờ đây đã an toàn, không bị nhảy cột
-        videoId: vId,
-        thumbnail: vId ? `https://i.ytimg.com/vi/${vId}/mqdefault.jpg` : ''
+        videoPlatform: video.platform,
+        videoId: video.id,
+        thumbnail: video.thumbnail || ''
       };
     }).filter(song => song.nameEng !== ""); // Loại bỏ hàng trống
 
@@ -87,9 +88,48 @@ function parseCSV(text) {
   return result;
 }
 
+function getVideoSourceInfo(url) {
+  if (!url) return { platform: null, id: null, thumbnail: null };
+
+  const youtubeId = getYoutubeId(url);
+  if (youtubeId) {
+    return {
+      platform: 'youtube',
+      id: youtubeId,
+      thumbnail: `https://i.ytimg.com/vi/${youtubeId}/mqdefault.jpg`
+    };
+  }
+
+  const nicoId = getNiconicoId(url);
+  if (nicoId) {
+    return {
+      platform: 'niconico',
+      id: nicoId,
+      thumbnail: ''
+    };
+  }
+
+  return { platform: null, id: null, thumbnail: null };
+}
+
 function getYoutubeId(url) {
   if (!url) return null;
-  const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+  const regExp = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([A-Za-z0-9_-]{11})/;
   const match = url.match(regExp);
-  return (match && match[2].length === 11) ? match[2] : null;
+  return match ? match[1] : null;
+}
+
+function getNiconicoId(url) {
+  if (!url) return null;
+  const regexes = [
+    /(?:nicovideo\.jp\/watch\/|nico\.ms\/)(sm\d+)/,
+    /(?:nicovideo\.jp\/watch\/|nico\.ms\/)(nm\d+)/
+  ];
+
+  for (const regex of regexes) {
+    const match = url.match(regex);
+    if (match) return match[1];
+  }
+
+  return null;
 }
